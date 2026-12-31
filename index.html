@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spsong Libero: togli la voce o uno strumento da una canzone, gratis</title>
+<meta name="description" content="Programma gratuito per Windows che separa voce, chitarra, tastiere, basso e batteria. Crea basi per cantare o suonare, senza internet e senza registrazione.">
+<meta name="author" content="Andrea Morrone">
+<link rel="canonical" href="https://morra73.github.io/spsong-libero/">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" href="icona.png">
+<link rel="apple-touch-icon" href="icona.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Spsong Libero">
+<meta property="og:title" content="Togli la voce o uno strumento da una canzone, gratis">
+<meta property="og:description" content="Spsong Libero è un programma gratuito per Windows che crea basi per cantare o suonare. Funziona senza internet.">
+<meta property="og:url" content="https://morra73.github.io/spsong-libero/">
+<meta property="og:image" content="https://morra73.github.io/spsong-libero/icona.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Spsong Libero",
+  "description": "Programma gratuito per Windows che separa un brano in voce, chitarra, tastiere, basso e batteria. Funziona senza internet e salva in WAV o MP3.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Windows a 64 bit",
+  "softwareVersion": "1.1",
+  "inLanguage": "it",
+  "isAccessibleForFree": true,
+  "url": "https://morra73.github.io/spsong-libero/",
+  "downloadUrl": "https://github.com/morra73/spsong-libero/releases/latest",
+  "image": "https://morra73.github.io/spsong-libero/icona.png",
+  "author": { "@type": "Person", "name": "Andrea Morrone", "url": "https://morra73.infinityfreeapp.com/" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --viola: #2e1d66;
+  --blu: #1b3f94;
+  --blu-vivo: #2f62d9;
+  --voce: #ff5c8a;
+  --chitarra: #ffb83d;
+  --tastiere: #3fdd97;
+  --basso: #4db4ff;
+  --batteria: #45278f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font: 400 1.125rem/1.6 "Albert Sans", system-ui, sans-serif; color: var(--blu); background: #fff; }
+h1, h2, h3, .marchio { color: var(--viola); font-family: Unbounded, system-ui, sans-serif; font-weight: 600; text-wrap: balance; }
+h2 { font-size: clamp(1.5rem, 3.6vw, 2.3rem); line-height: 1.2; margin-bottom: 2rem; }
+a { color: var(--blu-vivo); font-weight: 700; text-underline-offset: .2em; }
+a:hover { text-decoration: none; }
+:focus-visible { outline: 3px solid #7fa3f0; outline-offset: 3px; }
+.largo { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+.apertura { padding: 1.5rem 0 1rem; }
+.testa { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: clamp(2.5rem, 7vw, 5rem); }
+.marchio { display: flex; align-items: center; gap: .7rem; }
+.marchio img { width: 44px; height: 44px; }
+
+h1 { font-size: clamp(1.9rem, 5.6vw, 4rem); line-height: 1.12; letter-spacing: -.02em; max-width: 17ch; }
+.intro { max-width: 56ch; margin: 1.4rem 0 2rem; font-size: 1.2rem; }
+.scarica { display: inline-block; background: linear-gradient(#4b2f9a, var(--viola)); color: #fff; font-weight: 600; font-size: 1.15rem; text-decoration: none; text-shadow: 0 1px 2px rgba(30, 12, 80, .5); padding: .85em 1.7em; border-radius: 99px; box-shadow: inset 0 2px 1px rgba(255, 255, 255, .4), 0 7px 0 #160b38, 0 13px 18px rgba(22, 11, 56, .35); transition: transform .12s, box-shadow .12s, filter .12s; }
+.scarica:hover { filter: brightness(1.1); }
+.scarica:active { transform: translateY(6px); box-shadow: inset 0 2px 1px rgba(255, 255, 255, .25), 0 1px 0 #160b38, 0 3px 6px rgba(22, 11, 56, .35); }
+.requisiti { margin-top: 1.7rem; font-size: 1rem; }
+
+.usi { padding: 5rem 0; }
+.usi li { list-style: none; display: grid; grid-template-columns: 6.5rem 16rem 1fr; gap: 1.5rem; align-items: center; padding: 1.3rem 0; }
+.usi h3 { font-size: 1.05rem; line-height: 1.35; }
+.pillole { display: flex; align-items: center; gap: 6px; height: 56px; }
+.pillole i { width: 14px; border-radius: 14px; height: var(--a); background: var(--c); }
+.pillole i.via { background: none; border: 2px solid #8ea3d6; }
+
+.installa { padding: 1rem 0; }
+.installa ol { padding-left: 1.4em; max-width: 62ch; }
+.installa li { padding: 0 0 1.1rem .5rem; }
+.installa li::marker { font-family: Unbounded, sans-serif; font-weight: 600; color: var(--blu-vivo); }
+.installa .scarica { margin-top: 1rem; }
+
+.sapere { padding: 5rem 0; }
+.sapere dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem 4rem; }
+.sapere dt { font-weight: 600; font-size: 1.2rem; margin-bottom: .3rem; }
+
+footer { padding: 0 0 3rem; font-size: 1rem; }
+footer p { max-width: 75ch; }
+footer p + p { margin-top: .8rem; }
+
+
+@media (max-width: 760px) {
+  .testa { font-size: 1rem; white-space: nowrap; }
+  .marchio { font-size: .95rem; gap: .5rem; }
+  .marchio img { width: 36px; height: 36px; }
+  .usi li { grid-template-columns: 6.5rem 1fr; gap: .4rem 1.2rem; }
+  .usi li p { grid-column: 1 / -1; }
+  .usi, .sapere { padding: 3.5rem 0; }
+  .sapere dl { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<header class="apertura">
+  <div class="largo">
+    <div class="testa">
+      <span class="marchio"><img src="icona.png" alt="" width="44" height="44">Spsong Libero</span>
+      <a href="#installa">Installazione</a>
+    </div>
+
+    <h1>Togli la voce da una canzone e cantala tu</h1>
+    <p class="intro">Spsong Libero separa voce, chitarra, tastiere, basso e batteria, così ottieni la base per cantare o per suonarci sopra. È gratis e lavora sul tuo computer, senza internet.</p>
+    <a class="scarica" href="https://github.com/morra73/spsong-libero/releases/latest/download/Installa.Spsong.Libero.exe">Scarica gratis per Windows</a>
+    <p class="requisiti">Circa 400 MB, per Windows a 64 bit. Nessuna registrazione.</p>
+
+  </div>
+</header>
+
+<main>
+  <section class="usi">
+    <div class="largo">
+      <h2>Le basi che puoi creare</h2>
+      <ul>
+        <li data-via="0"><span class="pillole" aria-hidden="true"></span><h3>Karaoke</h3><p>Ottieni due file: la voce da sola e la base senza voce.</p></li>
+        <li data-via="1"><span class="pillole" aria-hidden="true"></span><h3>Base senza chitarra</h3><p>Puoi togliere tutta la chitarra o solo quella distorta. Se canti anche, togli chitarra e voce insieme.</p></li>
+        <li data-via="2"><span class="pillole" aria-hidden="true"></span><h3>Base senza tastiere o pianoforte</h3><p>Il resto del gruppo continua a suonare e la parte la fai tu.</p></li>
+        <li data-via="3"><span class="pillole" aria-hidden="true"></span><h3>Base senza basso</h3><p>Suoni la linea di basso sopra la batteria e gli altri strumenti.</p></li>
+        <li data-via="4"><span class="pillole" aria-hidden="true"></span><h3>Base senza batteria</h3><p>Ti alleni a tenere il tempo del brano.</p></li>
+        <li data-via="-1"><span class="pillole" aria-hidden="true"></span><h3>Cinque tracce separate</h3><p>Voce, batteria, basso, pianoforte e tutto il resto, ciascuno nel suo file. Utile per studiare un arrangiamento.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="installa" id="installa">
+    <div class="largo">
+      <h2>Come si installa</h2>
+      <ol>
+        <li>Scarica <strong>Installa.Spsong.Libero.exe</strong>. Serve circa 1 GB libero sul disco.</li>
+        <li>Apri il file. Windows può avvisarti che l'autore è sconosciuto, perché l'installer non ha una firma digitale. Se vuoi controllare che sia l'originale, confronta il codice SHA-256 scritto nella <a href="https://github.com/morra73/spsong-libero/releases/latest">pagina di download su GitHub</a>.</li>
+        <li>Premi <strong>Installa</strong>. Da qui in poi internet non serve più.</li>
+      </ol>
+      <a class="scarica" href="https://github.com/morra73/spsong-libero/releases/latest/download/Installa.Spsong.Libero.exe">Scarica gratis per Windows</a>
+    </div>
+  </section>
+
+  <section class="sapere">
+    <div class="largo">
+      <h2>Prima di cominciare</h2>
+      <dl>
+        <div><dt>Che file apre e che file salva?</dt><dd>Apre MP3, WAV, FLAC e OGG. Salva in WAV oppure in MP3 a 320 kbps.</dd></div>
+        <div><dt>I miei brani finiscono su internet?</dt><dd>No. La separazione avviene sul tuo computer e i brani non vengono inviati a nessuno.</dd></div>
+        <div><dt>Quanto tempo ci vuole?</dt><dd>Dipende dal computer. Le modalità segnate come "lento" possono richiedere parecchi minuti per brano.</dd></div>
+        <div><dt>La separazione è perfetta?</dt><dd>No. In alcuni brani può restare qualche residuo dello strumento che hai tolto.</dd></div>
+        <div><dt>Posso usarlo con qualsiasi canzone?</dt><dd>Usalo solo con brani per cui hai i diritti o il permesso. Le tracce ricavate restano protette dal diritto d'autore della canzone.</dd></div>
+        <div><dt>Come si toglie?</dt><dd>Da Impostazioni di Windows, alla voce App. Le tracce che hai già creato restano al loro posto.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="largo">
+    <p>Spsong Libero è realizzato da <a href="https://morra73.infinityfreeapp.com/">Andrea Morrone</a>. È fornito così com'è, senza garanzie.</p>
+    <p>Usa i modelli <a href="https://github.com/deezer/spleeter">Spleeter</a> di Deezer Research e <a href="https://github.com/ZFTurbo/Music-Source-Separation-Training/releases/tag/v1.0.21">MVSep Mega 53 Stems</a> di Roman Solovyev (ZFTurbo) e MVSep. Non è un prodotto di Deezer o di MVSep e non è approvato da loro. <a href="https://github.com/morra73/spsong-libero">Licenze e crediti su GitHub</a>.</p>
+  </div>
+</footer>
+
+<script>
+// Pillole: piene le tracce che restano, vuota quella tolta
+var colori = ['voce', 'chitarra', 'tastiere', 'basso', 'batteria'], altezze = [30, 54, 42, 24, 36];
+document.querySelectorAll('.usi li').forEach(function (li) {
+  li.querySelector('.pillole').innerHTML = colori.map(function (c, n) {
+    return '<i class="' + (n === +li.dataset.via ? 'via' : '') + '" style="--c:var(--' + c + ');--a:' + altezze[n] + 'px"></i>';
+  }).join('');
+});
+</script>
+</body>
+</html>
