@@ -7,9 +7,9 @@ Funziona sul tuo computer: i brani non vengono inviati a nessuno e non serve int
 ## Scaricare e installare
 
 1. Apri la pagina [Releases](../../releases/latest) e scarica `Installa.Spsong.Libero.exe` (circa 400 MB).
-2. Avvialo e premi **Installa**.
+2. Avvialo, scegli la lingua in alto a destra (italiano, inglese, francese o spagnolo) e premi **Installa**. Anche il programma userà quella lingua.
 
-Serve Windows a 64 bit con circa 1 GB libero.
+Serve Windows a 64 bit con circa 1,3 GB liberi.
 
 L'installer non ha una firma digitale, quindi Windows può mostrare un avviso di "autore sconosciuto". Per controllare che il file sia quello originale, confronta il suo codice SHA-256 con quello indicato nella pagina di download.
 
@@ -22,7 +22,7 @@ L'installer non ha una firma digitale, quindi Windows può mostrare un avviso di
 - Per la chitarra: toglierla tutta, togliere solo quella distorta, oppure togliere anche gli armonici (solo nei brani senza tastiere)
 - Salvataggio in WAV o MP3 a 320 kbps
 
-Apre file MP3, WAV, FLAC e OGG.
+Apre file MP3, WAV, FLAC e OGG. Il programma è in italiano, inglese, francese e spagnolo; i nomi di alcuni file salvati restano in italiano.
 
 Le modalità segnate come "lento" possono richiedere parecchi minuti per brano, secondo il computer. La separazione non è perfetta: qualche residuo può restare nella base.
 
