@@ -36,6 +36,7 @@
   "url": "https://morra73.github.io/spsong-libero/",
   "downloadUrl": "https://github.com/morra73/spsong-libero/releases/latest",
   "image": "https://morra73.github.io/spsong-libero/icona.png",
+  "screenshot": "https://morra73.github.io/spsong-libero/tutorial-2-cosa-separare.png",
   "author": { "@type": "Person", "name": "Andrea Morrone", "url": "https://morra73.infinityfreeapp.com/" },
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
 }
@@ -89,6 +90,18 @@ h1 { font-size: clamp(1.9rem, 5.6vw, 4rem); line-height: 1.12; letter-spacing: -
 .installa li::marker { font-family: Unbounded, sans-serif; font-weight: 600; color: var(--blu-vivo); }
 .installa .scarica { margin-top: 1rem; }
 
+.testa nav { display: flex; gap: 1.6rem; }
+
+.uso { padding: 5rem 0 0; }
+.uso ol { list-style: none; counter-reset: passo; }
+.uso li, .chitarra { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3.5rem; align-items: center; padding: 1.6rem 0; }
+.uso li { counter-increment: passo; }
+.uso h3 { font-size: 1.2rem; line-height: 1.35; margin-bottom: .5rem; }
+.uso li h3::before { content: counter(passo) ". "; color: var(--blu-vivo); }
+.chitarra p + p { margin-top: .7rem; }
+.foto { overflow: hidden; border-radius: 10px; border: 1px solid #c9d4ee; background: #f0f0f0; }
+.foto img { display: block; width: 100%; height: auto; }
+
 .sapere { padding: 5rem 0; }
 .sapere dl { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem 4rem; }
 .sapere dt { font-weight: 600; font-size: 1.2rem; margin-bottom: .3rem; }
@@ -105,6 +118,12 @@ footer p + p { margin-top: .8rem; }
   .usi li { grid-template-columns: 6.5rem 1fr; gap: .4rem 1.2rem; }
   .usi li p { grid-column: 1 / -1; }
   .usi, .sapere { padding: 3.5rem 0; }
+  .testa { flex-wrap: wrap; }
+  .uso { padding-top: 3.5rem; }
+  .uso li, .chitarra { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  /* Sul telefono la foto resta grande e si vede solo la parte che serve */
+  .foto img { width: 155%; max-width: none; }
+  .foto.destra img { margin-left: -55%; }
   .sapere dl { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -118,7 +137,7 @@ footer p + p { margin-top: .8rem; }
   <div class="largo">
     <div class="testa">
       <span class="marchio"><img src="icona.png" alt="" width="44" height="44">Spsong Libero</span>
-      <a href="#installa">Installazione</a>
+      <nav aria-label="Nella pagina"><a href="#installa">Installazione</a><a href="#come-si-usa">Come si usa</a></nav>
     </div>
 
     <h1>Togli la voce da una canzone e cantala tu</h1>
@@ -153,6 +172,39 @@ footer p + p { margin-top: .8rem; }
         <li>Premi <strong>Installa</strong>. Da qui in poi internet non serve più.</li>
       </ol>
       <a class="scarica" href="https://github.com/morra73/spsong-libero/releases/latest/download/Installa.Spsong.Libero.exe">Scarica gratis per Windows</a>
+    </div>
+  </section>
+
+  <section class="uso" id="come-si-usa">
+    <div class="largo">
+      <h2>La tua prima base in quattro passi</h2>
+      <ol>
+        <li>
+          <div><h3>Scegli la canzone</h3><p>Accanto a <strong>Brano</strong> premi <strong>Sfoglia</strong> e apri il file. In <strong>Salva in</strong> puoi cambiare la cartella dove finiranno le tracce.</p></div>
+          <div class="foto destra"><img src="tutorial-1-brano.png" alt="La finestra di Spsong Libero con le caselle Brano e Salva in, ognuna con il pulsante Sfoglia" width="782" height="126" loading="lazy"></div>
+        </li>
+        <li>
+          <div><h3>Decidi cosa togliere</h3><p>Apri il menu <strong>Cosa separare</strong>. Per cantarci sopra lascia <strong>Karaoke</strong>, che è già selezionato.</p></div>
+          <div class="foto"><img src="tutorial-2-cosa-separare.png" alt="Il menu Cosa separare aperto, con karaoke, chitarra, chitarra e voce, tastiere, 5 tracce, batteria, basso e pianoforte" width="782" height="242" loading="lazy"></div>
+        </li>
+        <li>
+          <div><h3>Premi Separa</h3><p>La barra verde mostra a che punto è e quanto manca circa. Con <strong>Annulla</strong> puoi fermare tutto.</p></div>
+          <div class="foto"><img src="tutorial-3-separa.png" alt="La barra di avanzamento al 37%, con la scritta: mancano circa 1 min" width="782" height="134" loading="lazy"></div>
+        </li>
+        <li>
+          <div><h3>Apri la cartella</h3><p>Quando leggi <strong>Fatto!</strong> premi <strong>Apri cartella</strong>. Il file <strong>no_vocals</strong> è la base per cantare, <strong>vocals</strong> è la voce da sola.</p></div>
+          <div class="foto"><img src="tutorial-4-fatto.png" alt="La scritta Fatto! con i due file salvati: vocals.wav e no_vocals.wav" width="782" height="192" loading="lazy"></div>
+        </li>
+      </ol>
+
+      <div class="chitarra">
+        <div>
+          <h3>Se suoni la chitarra</h3>
+          <p>Scegli <strong>Chitarra / base senza chitarra</strong> e si attiva il menu <strong>Chitarra</strong>. Lì decidi se toglierla tutta o solo quella distorta, lasciando la pulita nella base.</p>
+          <p>Se nella base mancano un po' di tastiere, riprova con <strong>Recupera tastiere</strong>.</p>
+        </div>
+        <div class="foto"><img src="tutorial-5-chitarra.png" alt="Le opzioni per la base senza chitarra: menu Chitarra, Formato, Rifinisci base e Recupera tastiere" width="782" height="198" loading="lazy"></div>
+      </div>
     </div>
   </section>
 
